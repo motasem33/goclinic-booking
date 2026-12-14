@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 540" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <rect width="1240" height="540" fill="#eef2f7"/>
+  <rect width="1240" height="64" fill="#16283f"/>
+  <text x="32" y="41" font-size="24" font-weight="700" fill="#ffffff">System Architecture</text>
+  <text x="1208" y="41" font-size="15" fill="#9fc3e8" text-anchor="end">ASP.NET Core 8 · React · SQL Server</text>
+
+  <!-- frontend -->
+  <rect x="24" y="96" width="352" height="330" rx="14" fill="#ffffff" stroke="#d5dee9"/>
+  <rect x="24" y="96" width="352" height="56" rx="14" fill="#2563eb"/>
+  <text x="48" y="122" font-size="18" font-weight="700" fill="#ffffff">Frontend — web/</text>
+  <text x="48" y="144" font-size="14" fill="#dbeafe">React 18 + Vite · English / Arabic · mobile responsive</text>
+  <g font-size="15" fill="#33475e">
+    <rect x="48" y="172" width="304" height="44" rx="8" fill="#eef2f7"/>
+    <text x="66" y="200">Booking page — doctor, service, date, time</text>
+    <rect x="48" y="228" width="304" height="44" rx="8" fill="#eef2f7"/>
+    <text x="66" y="256">Payment page — CliQ proof upload</text>
+    <rect x="48" y="284" width="304" height="44" rx="8" fill="#eef2f7"/>
+    <text x="66" y="312">Rebook page — no-show credit reuse</text>
+    <rect x="48" y="340" width="304" height="44" rx="8" fill="#eef2f7"/>
+    <text x="66" y="368">Doctor admin — services, schedule,</text>
+    <text x="66" y="388" font-size="13" fill="#5b6b7c">pending payments, appointments, finance</text>
+  </g>
+
+  <!-- api -->
+  <rect x="444" y="96" width="352" height="330" rx="14" fill="#ffffff" stroke="#d5dee9"/>
+  <rect x="444" y="96" width="352" height="56" rx="14" fill="#0e7c86"/>
+  <text x="468" y="122" font-size="18" font-weight="700" fill="#ffffff">API — api/</text>
+  <text x="468" y="144" font-size="14" fill="#cffafe">ASP.NET Core 8 · Entity Framework Core · Swagger</text>
+  <g font-size="15" fill="#33475e">
+    <rect x="468" y="172" width="304" height="44" rx="8" fill="#eef2f7"/>
+    <text x="486" y="200">Public endpoints — availability, booking</text>
+    <rect x="468" y="228" width="304" height="44" rx="8" fill="#eef2f7"/>
+    <text x="486" y="256">Admin endpoints — X-Api-Key protected</text>
+    <rect x="468" y="284" width="304" height="44" rx="8" fill="#eef2f7"/>
+    <text x="486" y="312">Availability, Booking, Finance services</text>
+    <rect x="468" y="340" width="304" height="44" rx="8" fill="#eef2f7"/>
+    <text x="486" y="368">Background sweep — hold expiry</text>
+    <text x="486" y="388" font-size="13" fill="#5b6b7c">and automatic no-show marking</text>
+  </g>
+
+  <!-- database -->
+  <rect x="864" y="96" width="352" height="330" rx="14" fill="#ffffff" stroke="#d5dee9"/>
+  <rect x="864" y="96" width="352" height="56" rx="14" fill="#16283f"/>
+  <text x="888" y="122" font-size="18" font-weight="700" fill="#ffffff">Database — db/</text>
+  <text x="888" y="144" font-size="14" fill="#c7d6e8">SQL Server · schema, seed and finance scripts</text>
+  <g font-size="15" fill="#33475e">
+    <rect x="888" y="172" width="304" height="44" rx="8" fill="#eef2f7"/>
+    <text x="906" y="200">Clinics, Doctors, Services, Schedules</text>
+    <rect x="888" y="228" width="304" height="44" rx="8" fill="#eef2f7"/>
+    <text x="906" y="256">Patients, Appointments, CliQPayments</text>
+    <rect x="888" y="284" width="304" height="44" rx="8" fill="#eef2f7"/>
+    <text x="906" y="312">FinanceVouchers and voucher lines</text>
+    <rect x="888" y="340" width="304" height="44" rx="8" fill="#fdf3e3"/>
+    <text x="906" y="368">Filtered unique index blocks</text>
+    <text x="906" y="388" font-size="13" fill="#5b6b7c">double-booking at the database level</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#8fa6bd" stroke-width="3" fill="#8fa6bd">
+    <line x1="380" y1="240" x2="432" y2="240"/><path d="M432 232 L444 240 L432 248 Z" stroke="none"/>
+    <line x1="432" y1="282" x2="380" y2="282"/><path d="M380 274 L368 282 L380 290 Z" stroke="none"/>
+    <line x1="800" y1="240" x2="852" y2="240"/><path d="M852 232 L864 240 L852 248 Z" stroke="none"/>
+    <line x1="852" y1="282" x2="800" y2="282"/><path d="M800 274 L788 282 L800 290 Z" stroke="none"/>
+  </g>
+  <text x="410" y="228" font-size="13" fill="#5b6b7c" text-anchor="middle">HTTPS / JSON</text>
+  <text x="830" y="228" font-size="13" fill="#5b6b7c" text-anchor="middle">EF Core</text>
+
+  <!-- integration note -->
+  <rect x="24" y="452" width="1192" height="64" rx="12" fill="#ffffff" stroke="#d5dee9"/>
+  <text x="48" y="480" font-size="15" font-weight="700" fill="#16283f">Integration with the main GOclinic system</text>
+  <text x="48" y="502" font-size="14" fill="#5b6b7c">Each clinic gets its own booking link. The main system provides the CliQ alias setting, chart of accounts mapping and doctor notifications — see HANDOVER.md.</text>
+</svg>

@@ -1,0 +1,370 @@
+/* ---------------------------------------------------------------------------
+   GOclinic booking — styles matching the main GOclinic site:
+   dark slate/charcoal header & sidebar, white header band, pale grey-blue
+   page background (#eef2f7), white cards with light-grey header bars,
+   small rounded buttons: navy primary, teal, purple, green, orange +Add,
+   red Save/Delete, blue Print/Reset. Dates shown DD/MM/YYYY.
+   Laptop-first: a polite note is shown on small screens, nothing is blocked.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --navy: #1f2a44;
+  --navy-dark: #16203a;
+  --slate: #2b3648;
+  --slate-dark: #232e40;
+  --bg: #eef2f7;
+  --card: #ffffff;
+  --card-head: #f2f4f7;
+  --border: #d9dee6;
+  --text: #1e293b;
+  --muted: #64748b;
+  --teal: #0d9488;
+  --purple: #7c3aed;
+  --green: #16a34a;
+  --orange: #ea7b1e;
+  --red: #dc2626;
+  --blue: #2563eb;
+  --amber-bg: #fef3c7;
+  --amber-border: #f59e0b;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+[dir="rtl"] body, [dir="rtl"] { font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 { margin: 0 0 8px; color: var(--navy); }
+h1 { font-size: 20px; }
+h2 { font-size: 16px; }
+h3 { font-size: 14px; }
+
+/* --- Top header ---------------------------------------------------------- */
+.topbar {
+  background: var(--navy);
+  color: #fff;
+  padding: 0 20px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.topbar .brand { font-size: 19px; font-weight: 700; letter-spacing: 0.3px; }
+.topbar .brand span { color: #7dd3fc; font-weight: 400; }
+.topbar nav { display: flex; gap: 4px; margin-inline-start: 12px; }
+.topbar nav a {
+  color: #cbd5e1;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.topbar nav a:hover, .topbar nav a.active { background: rgba(255,255,255,0.12); color: #fff; text-decoration: none; }
+.topbar .spacer { flex: 1; }
+.lang-toggle {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.lang-toggle:hover { background: rgba(255,255,255,0.12); }
+
+.subheader {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.subheader p { margin: 0; color: var(--muted); font-size: 13px; }
+
+/* --- Layout -------------------------------------------------------------- */
+.page { max-width: 980px; margin: 0 auto; padding: 20px; }
+.page-wide { max-width: 1180px; margin: 0 auto; padding: 20px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.card-head {
+  background: var(--card-head);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  font-weight: 600;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.card-body { padding: 16px; }
+
+.small-note {
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.info-note {
+  background: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.error-box {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+.success-box {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #166534;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+/* --- Forms ---------------------------------------------------------------- */
+.form-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.field { flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px; }
+.field label { font-weight: 600; font-size: 13px; color: var(--navy); }
+.field .hint { font-size: 12px; color: var(--muted); font-weight: 400; }
+.field input, .field select, .field textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 0;
+  border-color: var(--blue);
+}
+.field-error { color: var(--red); font-size: 12px; }
+.input-error { border-color: var(--red) !important; }
+.checkbox-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.checkbox-row input { width: auto; }
+
+/* --- Buttons (small, rounded, GOclinic palette) --------------------------- */
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy-dark); }
+.btn-teal { background: var(--teal); color: #fff; }
+.btn-purple { background: var(--purple); color: #fff; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-orange { background: var(--orange); color: #fff; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-ghost { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+/* --- Steps ---------------------------------------------------------------- */
+.steps { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.step-pill {
+  flex: 1 1 140px;
+  text-align: center;
+  padding: 8px 6px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.step-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.step-pill.done { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+/* --- Slots ---------------------------------------------------------------- */
+.slot-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.slot {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 6px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.slot:hover { border-color: var(--teal); color: var(--teal); }
+.slot.selected { background: var(--teal); color: #fff; border-color: var(--teal); }
+.slot.nearest { border-color: var(--orange); color: var(--orange); }
+.slot.nearest.selected { background: var(--orange); color: #fff; }
+
+.price-tag {
+  display: inline-block;
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 16px;
+}
+.alias-box {
+  background: #f8fafc;
+  border: 1px dashed var(--navy);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  text-align: center;
+  margin: 8px 0;
+}
+.alias-box .alias { font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: 0.5px; }
+.countdown { font-size: 22px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+.countdown.low { color: var(--red); }
+.kv { display: grid; grid-template-columns: 170px 1fr; gap: 4px 12px; font-size: 14px; }
+.kv dt { font-weight: 600; color: var(--muted); }
+.kv dd { margin: 0; }
+.check-list { margin: 0; padding-inline-start: 20px; }
+.check-list li { margin-bottom: 4px; }
+.thumb { max-width: 220px; max-height: 160px; border: 1px solid var(--border); border-radius: 6px; margin-top: 8px; display: block; }
+.thumb-sm { max-width: 90px; max-height: 64px; border: 1px solid var(--border); border-radius: 4px; object-fit: cover; }
+
+/* --- Tables --------------------------------------------------------------- */
+.table-wrap { overflow-x: auto; }
+table.grid { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.grid th, table.grid td { border: 1px solid var(--border); padding: 8px 10px; text-align: start; vertical-align: middle; }
+table.grid th { background: var(--card-head); color: var(--navy); font-weight: 600; white-space: nowrap; }
+table.grid tr:nth-child(even) td { background: #f8fafc; }
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-Held, .badge-PendingPayment, .badge-PendingPaymentConfirmation { background: #fef3c7; color: #92400e; }
+.badge-Confirmed { background: #dcfce7; color: #166534; }
+.badge-NoShow { background: #e2e8f0; color: #334155; } /* paid but did not attend — no refund, rebookable once */
+.badge-Rejected, .badge-Expired, .badge-Cancelled { background: #fee2e2; color: #991b1b; }
+
+/* --- Admin layout --------------------------------------------------------- */
+.admin-layout { display: flex; gap: 0; align-items: stretch; }
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--slate);
+  color: #e2e8f0;
+  padding: 12px 0;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.sidebar button {
+  display: block;
+  width: 100%;
+  text-align: start;
+  background: transparent;
+  border: none;
+  color: #e2e8f0;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  border-inline-start: 3px solid transparent;
+}
+.sidebar button:hover { background: rgba(255,255,255,0.08); }
+.sidebar button.active { background: rgba(255,255,255,0.12); border-inline-start-color: var(--orange); color: #fff; }
+.sidebar .side-label { padding: 10px 18px 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; }
+.admin-main { flex: 1; min-width: 0; padding: 16px; background: #fff; border: 1px solid var(--border); border-inline-start: none; border-radius: 0 var(--radius) var(--radius) 0; }
+.login-card { max-width: 420px; margin: 40px auto; }
+
+/* --- Footer --------------------------------------------------------------- */
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 18px 12px 28px;
+}
+
+/* Small screens: polite note only — nothing is blocked. */
+.small-screen-note { display: none; }
+@media (max-width: 720px) {
+  .small-screen-note { display: block; }
+  .admin-layout { flex-direction: column; }
+  .sidebar { width: 100%; border-radius: var(--radius) var(--radius) 0 0; display: flex; flex-wrap: wrap; padding: 6px; }
+  .sidebar button { width: auto; flex: 1 1 auto; text-align: center; }
+  .sidebar .side-label { width: 100%; }
+  .admin-main { border-inline-start: 1px solid var(--border); border-radius: 0 0 var(--radius) var(--radius); }
+  .kv { grid-template-columns: 1fr; }
+  .topbar nav a { padding: 6px 8px; }
+}
+
+/* --- Phones (max-width 640px): stack vertically, no horizontal overflow,
+   touch-friendly controls. Same GOclinic palette, only layout changes. --- */
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .page, .page-wide { padding: 12px; }
+  /* Header wraps instead of overflowing; the EN/AR toggle stays reachable. */
+  .topbar { flex-wrap: wrap; height: auto; min-height: 52px; padding: 8px 12px; gap: 8px; }
+  .topbar .brand { font-size: 17px; }
+  .topbar nav { margin-inline-start: 0; flex-wrap: wrap; }
+  .topbar .spacer { display: none; }
+  .subheader { padding: 10px 12px; }
+  h1 { font-size: 18px; }
+  /* Forms stack: one full-width field per row, 44px touch targets,
+     16px font on inputs so phones do not zoom on focus. */
+  .form-row { flex-direction: column; gap: 10px; }
+  .field { flex: 1 1 auto; }
+  .field input, .field select, .field textarea { min-height: 44px; font-size: 16px; }
+  /* Buttons go full-width and taller for thumbs. */
+  .btn-row { flex-direction: column; }
+  .btn-row .btn { flex: 1 1 auto; width: 100%; padding: 11px 16px; font-size: 14px; text-align: center; }
+  .btn-row .btn-sm { width: auto; padding: 8px 12px; }
+  /* Step pills: two per row instead of one squeezed row of four. */
+  .step-pill { flex: 1 1 45%; }
+  /* Time slots: three per row, 44px tall, easy to tap. */
+  .slot { flex: 1 1 calc(33.333% - 8px); min-height: 44px; padding: 10px 8px; font-size: 14px; }
+  /* Cards breathe less on a narrow screen. */
+  .card-body { padding: 12px; }
+  .card-head { flex-wrap: wrap; gap: 6px; }
+  /* Admin tables keep their width and scroll horizontally inside the
+     wrapper instead of forcing the whole page sideways. */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.grid { min-width: 640px; }
+  .thumb { max-width: 100%; }
+  .login-card { margin: 20px auto; }
+}

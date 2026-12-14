@@ -1,0 +1,81 @@
+# ============================================================
+# Secrets — never commit real credentials
+# ============================================================
+# API settings contain the SQL Server connection string (server
+# name, database user and password) and the AdminApiKey.
+# Copy api/appsettings.example.json to api/appsettings.json and
+# fill in your own values locally.
+api/appsettings.json
+api/appsettings.*.json
+!api/appsettings.example.json
+!api/appsettings.Development.json
+
+# Environment files
+.env
+.env.*
+!.env.example
+web/.env
+web/.env.*
+!web/.env.example
+
+# Certificates and keys
+*.pfx
+*.p12
+*.pem
+*.key
+*.cer
+
+# ============================================================
+# .NET / ASP.NET Core
+# ============================================================
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+TestResults/
+*.trx
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ============================================================
+# Node / Vite (React frontend)
+# ============================================================
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ============================================================
+# Uploaded files (patient CliQ payment screenshots)
+# ============================================================
+api/wwwroot/uploads/*
+!api/wwwroot/uploads/.gitkeep
+
+# ============================================================
+# Logs and temporary files
+# ============================================================
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+
+# ============================================================
+# OS and editor files
+# ============================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
